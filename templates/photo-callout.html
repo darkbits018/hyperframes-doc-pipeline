@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DocFont";
+      src: url("assets/fonts/doc-font.ttf") format("truetype");
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #14191f;
+      font-family: "DocFont", system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .photo-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 12, 16, 0.88) 0%, rgba(10, 12, 16, 0.15) 55%);
+    }
+    .callout {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 10%;
+      color: #f8f5ef;
+    }
+    .highlight {
+      display: inline-block;
+      background: #f5b841;
+      color: #111;
+      padding: 8px 20px;
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .caption {
+      font-size: 32px;
+      line-height: 1.4;
+      color: #e6e1d6;
+    }
+  </style>
+  <div id="root" data-composition-id="photo-callout" data-width="1920" data-height="1080">
+    <div id="pc-photo" class="clip photo-wrap" data-start="0" data-duration="60">
+      <img src="assets/images/placeholder.jpg" data-var-src="photo" alt="" />
+    </div>
+    <div class="vignette"></div>
+    <div class="callout">
+      <div id="pc-highlight" class="clip highlight" data-start="0.8" data-duration="58.8" data-var-text="label">KEY FACT</div>
+      <div id="pc-caption" class="clip caption" data-start="1.2" data-duration="58.4" data-var-text="caption">Supporting historical context goes here.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pc-photo", { scale: 1.0 }, { scale: 1.1, duration: 59.5, ease: "none" }, 0);
+    tl.fromTo("#pc-highlight", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.8);
+    tl.fromTo("#pc-caption", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.2);
+    window.__timelines["photo-callout"] = tl;
+  </script>
+</template>

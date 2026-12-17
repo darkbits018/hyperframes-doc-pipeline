@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+*.mp4
+*.wav
+*.mp3
+.DS_Store
+Thumbs.db
+
+# Keep personal documentary scripts & content ideas local only
+0[0-9]-*/
